@@ -21,9 +21,13 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.DATA_TEAM_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.DATA_TEAM_BOT_PRIVATE_KEY }}
+          client-id: ${{ vars.DAGSTER_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DAGSTER_RELEASE_APP_PRIVATE_KEY }}
           owner: wandb
+          repositories: terraform-google-dagster
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
 
       - name: Checkout
         uses: actions/checkout@v6
